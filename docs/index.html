@@ -8,35 +8,36 @@
     :root { --bg:#07111a; --card:#0d1b2a; --line:#1e354d; --cyan:#38bdf8; --mint:#34d399; --amber:#fbbf24; --text:#e2e8f0; --muted:#94a3b8; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:radial-gradient(circle at top,#10253a 0%,var(--bg) 65%); color:var(--text); line-height:1.5; }
-    .wrap { max-width:980px; margin:0 auto; padding:28px 20px 64px; }
-    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(56,189,248,.14); color:var(--cyan); border:1px solid rgba(56,189,248,.35); }
-    h1 { font-size:32px; margin:12px 0 6px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); margin:0 0 24px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
-    .card h2 { margin:0 0 10px; font-size:17px; color:var(--cyan); }
-    label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
-    input, textarea, select { width:100%; background:#08131e; border:1px solid var(--line); border-radius:8px; color:var(--text); padding:9px 11px; font-size:14px; }
-    button { margin-top:14px; background:linear-gradient(135deg,#0284c7,#10b981); color:#fff; border:0; border-radius:8px; padding:10px 16px; font-weight:600; cursor:pointer; width:100%; }
-    button:hover { filter:brightness(1.08); }
-    pre { background:#050b12; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12px; color:#bae6fd; max-height:300px; }
-    .kpi { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px; }
-    .kpi div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 14px; min-width:170px; }
+    .wrap { max-width:1080px; margin:0 auto; padding:26px 22px 56px; }
+    .badge { display:inline-block; padding:4px 12px; border-radius:999px; font-size:12px; font-weight:600; background:rgba(56,189,248,.14); color:var(--cyan); border:1px solid rgba(56,189,248,.35); }
+    h1 { font-size:32px; margin:10px 0 6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); margin:0 0 20px; }
+    .kpi { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:18px; }
+    .kpi div { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:11px 14px; }
     .kpi span { display:block; font-size:11px; text-transform:uppercase; color:var(--muted); }
-    .kpi strong { font-size:16px; color:var(--mint); }
+    .kpi strong { font-size:17px; color:var(--mint); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .card h2 { margin:0 0 10px; font-size:16px; color:var(--cyan); }
+    label { display:block; font-size:12px; color:var(--muted); margin:9px 0 4px; }
+    input, select { width:100%; background:#08131e; border:1px solid var(--line); border-radius:8px; color:var(--text); padding:9px 11px; font-size:13px; }
+    button { margin-top:12px; background:linear-gradient(135deg,#0284c7,#10b981); color:#fff; border:0; border-radius:8px; padding:10px 14px; font-weight:600; cursor:pointer; width:100%; }
+    button.sec { background:#13283d; border:1px solid var(--line); margin-top:8px; }
+    pre { background:#050b12; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12px; color:#bae6fd; max-height:280px; margin:8px 0 0; }
+    .full { margin-top:16px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <span class="badge">Terminal 3 Build+Scale Micro Grant · @terminal3/t3n-sdk v5.45.0</span>
-    <h1>AegisDID — Confidential Agent Identity &amp; ERC-8004 Card Studio</h1>
+    <h1>AegisDID — Confidential Agent Identity &amp; ERC-8004 Studio</h1>
     <p class="sub">Hardware-attested DID authentication (AMD SEV-SNP), Private Data Vault scope governance, and verifiable agent card provisioning on T3n.</p>
 
     <div class="kpi">
       <div><span>SDK Runtime</span><strong>WASM Component</strong></div>
       <div><span>Enclave Attestation</span><strong>AMD SEV-SNP / TDX</strong></div>
-      <div><span>Sandbox Node</span><strong>sg.testnet.t3n.terminal3.io</strong></div>
-      <div><span>Card Standard</span><strong>ERC-8004 / v1</strong></div>
+      <div><span>Unique Attested DIDs</span><strong id="kpiDids">0</strong></div>
+      <div><span>Total Handshakes</span><strong id="kpiHandshakes">0</strong></div>
     </div>
 
     <div class="grid">
@@ -54,26 +55,56 @@
         <label>Optional BYOK Private Key (blank = ephemeral wallet)</label>
         <input id="privKey" placeholder="0x... (optional)" />
         <button id="runBtn">Run T3n Handshake &amp; Authenticate DID</button>
+        <button id="dlBtn" class="sec">Export ERC-8004 Agent Card JSON</button>
       </div>
 
       <div class="card">
-        <h2>2. Enclave Output &amp; ERC-8004 Card</h2>
-        <div id="status" style="font-size:13px;color:var(--amber);margin-bottom:8px;">Ready — calls local Node backend (/api/session/demo) or previews deterministic ERC-8004 Card offline.</div>
+        <h2>2. Live Enclave Output &amp; ERC-8004 Card</h2>
+        <div id="status" style="font-size:13px;color:var(--amber);margin-bottom:6px;">Ready — calls /api/session/demo (live sg.testnet.t3n.terminal3.io) or previews deterministic ERC-8004 Card.</div>
         <pre id="out">{
   "status": "Click 'Run T3n Handshake' to attest sg.testnet.t3n.terminal3.io"
 }</pre>
       </div>
     </div>
+
+    <div class="card full">
+      <h2>3. Org &amp; Credit-Metered CLI Provisioning (T3n Governance)</h2>
+      <pre id="cliCmds"># 1. Claim 20,000 free sandbox credits at https://www.terminal3.io/claim-page
+export T3N_API_KEY="0x..."
+npx t3n token balance
+
+# 2. Provision Org + Agent + Scope Governance + ERC-8004 Card
+npx t3n org create --name "AegisDID Studio"
+npx t3n org writers-add --org &lt;org-did&gt; --scope agent-cards --writer &lt;your-did&gt;
+npx t3n agent create --org &lt;org-did&gt; --name "AegisOracleAgent" --initial-credits 500
+npx t3n agent host-card --owner &lt;org-did&gt; --agent &lt;agent-did&gt; --file agent-card.json</pre>
+    </div>
   </div>
   <script>
     const out = document.getElementById("out");
     const statusEl = document.getElementById("status");
+    const kpiDids = document.getElementById("kpiDids");
+    const kpiHs = document.getElementById("kpiHandshakes");
+    let lastCard = null;
+
+    async function refreshAnalytics() {
+      try {
+        const res = await fetch("/api/analytics");
+        if (!res.ok) return;
+        const a = await res.json();
+        kpiDids.textContent = String(a.uniqueDids ?? 0);
+        kpiHs.textContent = String(a.totalHandshakes ?? 0);
+      } catch {}
+    }
+    refreshAnalytics();
+
     document.getElementById("runBtn").onclick = async () => {
       const env = document.getElementById("env").value;
       const agentName = document.getElementById("agentName").value.trim() || "AegisAgent";
       const description = document.getElementById("agentDesc").value.trim();
       const privateKey = document.getElementById("privKey").value.trim() || undefined;
       statusEl.textContent = "Connecting to Terminal 3 TEE enclave...";
+      statusEl.style.color = "#fbbf24";
       try {
         const res = await fetch("/api/session/demo", {
           method: "POST",
@@ -82,28 +113,28 @@
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
+        lastCard = data.agentCard;
+        kpiDids.textContent = String(data.analytics?.uniqueDids ?? 1);
+        kpiHs.textContent = String(data.analytics?.totalHandshakes ?? 1);
         statusEl.textContent = "Verified DID: " + data.did + " (" + data.trustAnchorSummary.peerCount + " attested peer anchors)";
         statusEl.style.color = "#34d399";
         out.textContent = JSON.stringify(data, null, 2);
       } catch {
         const hex = Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => b.toString(16).padStart(2, "0")).join("");
-        const preview = {
-          mode: "static-github-pages-preview",
-          hint: "Run `npm start` locally with T3N_DEMO_KEY to execute live WASM SEV-SNP RPC against https://cn-api.sg.testnet.t3n.terminal3.io",
-          did: "did:t3n:" + hex,
-          erc8004Card: {
-            schema: "erc-8004/v1",
-            id: "did:t3n:" + hex,
-            name: agentName,
-            description,
-            enclave: "AMD-SEV-SNP",
-            environment: env,
-          },
-        };
+        lastCard = { schema: "erc-8004/v1", id: "did:t3n:" + hex, name: agentName, description, enclave: "AMD-SEV-SNP", environment: env };
         statusEl.textContent = "Static Preview Mode (GitHub Pages) — generated verifiable ERC-8004 Card template";
         statusEl.style.color = "#fbbf24";
-        out.textContent = JSON.stringify(preview, null, 2);
+        out.textContent = JSON.stringify({ mode: "static-github-pages-preview", did: lastCard.id, agentCard: lastCard }, null, 2);
       }
+    };
+
+    document.getElementById("dlBtn").onclick = () => {
+      if (!lastCard) return;
+      const blob = new Blob([JSON.stringify(lastCard, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "agent-card.json";
+      a.click();
     };
   </script>
 </body>

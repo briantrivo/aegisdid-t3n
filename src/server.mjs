@@ -7,6 +7,7 @@ import {
   buildVerifiableAgentCard,
   inspectSessionState,
 } from "./agentRegistry.mjs";
+import { SessionAnalyticsStore } from "./analyticsTracker.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_DIR = path.resolve(__dirname, "../docs");
@@ -43,7 +44,9 @@ function sendJson(res, status, payload) {
   res.end(body);
 }
 
-export function createAegisServer() {
+export function createAegisServer({ analyticsPath = null } = {}) {
+  const analytics = new SessionAnalyticsStore(analyticsPath);
+
   return http.createServer(async (req, res) => {
     const url = new URL(req.url || "/", "http://127.0.0.1");
 
@@ -62,21 +65,34 @@ export function createAegisServer() {
           ok: true,
           service: "aegisdid-t3n",
           sdk: "@terminal3/t3n-sdk",
+          analytics: analytics.summary(),
           timestamp: new Date().toISOString(),
         });
+      }
+
+      if (req.method === "GET" && url.pathname === "/api/analytics") {
+        return sendJson(res, 200, { ok: true, ...analytics.summary() });
       }
 
       if (req.method === "POST" && url.pathname === "/api/session/demo") {
         const body = await readJsonBody(req);
         const privateKey = body.privateKey || process.env.T3N_DEMO_KEY || undefined;
         const env = body.env || "sandbox";
+        const agentName = body.agentName || "AegisAgent";
         const session = await connectT3nSession({ privateKey, env });
         const state = await inspectSessionState(session.client);
         const card = buildVerifiableAgentCard({
           did: session.did,
-          name: body.agentName || "AegisAgent",
+          name: agentName,
           description: body.description,
           endpointUrl: body.endpointUrl,
+        });
+        analytics.record({
+          did: session.did,
+          address: session.address,
+          env: session.env,
+          agentName,
+          peerCount: session.trustAnchorSummary.peerCount,
         });
         return sendJson(res, 200, {
           ok: true,
@@ -89,6 +105,7 @@ export function createAegisServer() {
           orgs: state.orgs,
           contractCount: state.contractCount,
           agentCard: card,
+          analytics: analytics.summary(),
         });
       }
 
@@ -121,7 +138,8 @@ export function createAegisServer() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 3840);
-  const server = createAegisServer();
+  const analyticsPath = path.resolve(__dirname, "../data/analytics.json");
+  const server = createAegisServer({ analyticsPath });
   server.listen(port, "127.0.0.1", () => {
     console.log(`AegisDID server listening on http://127.0.0.1:${port}`);
   });
