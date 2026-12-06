@@ -4,7 +4,7 @@
 - **Project Name:** `AegisDID — Confidential AI Agent Identity & ERC-8004 Studio`
 - **GitHub Repo:** https://github.com/briantrivo/aegisdid-t3n
 - **Live Interactive Studio (GitHub Pages):** https://briantrivo.github.io/aegisdid-t3n/
-- **Local Demo Video:** `demo/aegisdid_demo_1080p.mp4` (upload public to YouTube before final DoraHacks submit)
+- **YouTube Demo Video (Public):** https://youtu.be/J7FS3FX9VLM (`44s`, `1920×1080 H.264 + AAC`, local source `demo/aegisdid_demo_1080p.mp4`)
 
 ## Short Tagline
 Hardware-attested `did:t3n` agent identity minting, AMD SEV-SNP enclave handshake verification, unique DID session analytics, and ERC-8004 verifiable Agent Card workbench on `@terminal3/t3n-sdk`.
