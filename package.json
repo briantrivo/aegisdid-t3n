@@ -1,0 +1,24 @@
+{
+  "name": "aegisdid-t3n",
+  "version": "1.0.0",
+  "description": "AegisDID — Privacy-Preserving Agent Identity, SEV-SNP Attestation & ERC-8004 Card Studio on Terminal 3 T3n SDK",
+  "main": "src/agentRegistry.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "terminal3",
+    "t3n-sdk",
+    "did",
+    "erc-8004",
+    "sev-snp",
+    "confidential-ai"
+  ],
+  "author": "Brian Vo <trivomanulife@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@terminal3/t3n-sdk": "^5.45.0"
+  }
+}
