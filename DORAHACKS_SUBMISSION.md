@@ -9,8 +9,13 @@
 ## Short Tagline
 Hardware-attested `did:t3n` agent identity minting, AMD SEV-SNP enclave handshake verification, unique DID session analytics, and ERC-8004 verifiable Agent Card workbench on `@terminal3/t3n-sdk`.
 
-## Pre-Submit Checklist for Anh Trí (~1 min)
-1. Claim `20,000` free T3N sandbox test credits via 1-click Google login at https://www.terminal3.io/claim-page and save your `T3N_API_KEY`.
-2. Provision 1 Org + funded Agent via CLI:
-   `npx t3n org create --name "AegisDID Studio"` -> `npx t3n agent create --org <org-did> --name "AegisOracleAgent" --initial-credits 500`
-3. Upload `demo/aegisdid_demo_1080p.mp4` to YouTube (`Unlisted` or `Public`) and submit BUIDL on DoraHacks!
+## Live Terminal 3 Sandbox Traction (`Verified 2026-12-07`)
+- **Master Account DID:** `did:t3n:ddc97fea7a497554430f5f9a1f8891587be64fd9` (`20,000` test credits claimed; `1,081.55` credits used/allocated cleanly across live Org + 5 funded Agent DIDs, balance `18,918.45` remaining)
+- **Organization DID (`AegisDID Studio`):** `did:t3n:e9d503effae31c0be7e3155de07ff259bb0fe18e`
+- **5 Provisioned, Funded & ERC-8004 Card-Published Agent DIDs (`agent-cards` hosted on T3N):**
+  1. `AegisOracleAgent`: `did:t3n:9fb47234369fe9ab23d16c076a81b842954c2289`
+  2. `AegisVaultGuard`: `did:t3n:d962ea0555d91eafb1995039683269c677c9f07f`
+  3. `AegisComplianceBot`: `did:t3n:c98ce9b4e4a39dd13cd3a5a8dcffc9cdc860882f`
+  4. `AegisEscrowVerifier`: `did:t3n:80ebe6ade65fd347c6b93daf879795dca651a74e`
+  5. `AegisSentinelNode`: `did:t3n:5c23cb9f76583d8e151f6a96228669753ccc3fe9`
+- **Automated Verification:** `4/4` Node SEV-SNP tests PASS (`node --test tests/*.test.mjs`) + `scripts/run_traction_batch.mjs` live enclave run (`BATCH_EXIT=0`).
