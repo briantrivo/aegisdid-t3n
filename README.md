@@ -15,5 +15,6 @@ npm start
 # Open http://127.0.0.1:3840
 ```
 
-## Live Test Verification
+## Live Test & Traction Verification (`15` Live DIDs)
 - `npm test`: validates ERC-8004 card schema enforcement, executes live AMD SEV-SNP enclave handshake + DID authentication against `https://cn-api.sg.testnet.t3n.terminal3.io`, and verifies HTTP API endpoints (`/api/health`, `/api/card/build`, `/api/session/demo`).
+- Live T3N Sandbox Traction (`data/traction_report.json`): **`15` unique `did:t3n` DIDs** (`1` Master + `1` Org `did:t3n:e9d503effae31c0be7e3155de07ff259bb0fe18e` + **`13` funded & ERC-8004 card-published agents** across Waves 1–2) with **`2,544.13` T3N credits** allocated/consumed cleanly (`17,455.87` remaining).
